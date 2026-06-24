@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niveaux de Conscience — Tableau Clinique</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --c0: #1a3a2a;   /* conscience pleine */
+    --c1: #2e5c3e;
+    --c2: #4a7c50;
+    --c3: #7a9a45;
+    --c4: #b5a030;
+    --c5: #c87020;
+    --c6: #b84020;
+    --c7: #8c1a1a;   /* mort cérébrale */
+    --bg: #f7f6f3;
+    --bg-row: #ffffff;
+    --bg-alt: #f2f1ee;
+    --border: #d8d5ce;
+    --text: #1c1c1c;
+    --text-light: #6b6860;
+    --text-inv: #f0efec;
+    --category-bg: #ece9e2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    color: var(--text);
+    padding: 2.5rem 1.5rem 4rem;
+    min-height: 100vh;
+  }
+
+  header {
+    max-width: 1600px;
+    margin: 0 auto 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-weight: 300;
+    max-width: 640px;
+    line-height: 1.6;
+    margin-top: 0.3rem;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .legend-bar {
+    height: 6px;
+    width: 180px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--c0), var(--c2), var(--c4), var(--c6), var(--c7));
+  }
+
+  .wrapper {
+    max-width: 1600px;
+    margin: 0 auto;
+    overflow-x: auto;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 1100px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  /* HEADER ROW */
+  thead tr th {
+    padding: 0.55rem 0.75rem 0.65rem;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.01em;
+    color: var(--text-inv);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    vertical-align: bottom;
+  }
+
+  thead tr th:first-child {
+    background: var(--category-bg);
+    color: var(--text-light);
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-right: 2px solid var(--border);
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .th-0 { background: var(--c0); }
+  .th-1 { background: var(--c1); }
+  .th-2 { background: var(--c2); }
+  .th-3 { background: var(--c3); }
+  .th-4 { background: var(--c4); }
+  .th-5 { background: var(--c5); }
+  .th-6 { background: var(--c6); }
+  .th-7 { background: var(--c7); }
+
+  .th-label-top {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 400;
+    opacity: 0.75;
+    display: block;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+  }
+  .th-label-main {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .th-label-sub {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 400;
+    opacity: 0.8;
+    margin-top: 0.2rem;
+    font-style: italic;
+  }
+
+  /* CATEGORY ROWS */
+  .row-category td {
+    background: var(--category-bg);
+    color: var(--text-light);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.75rem 0.4rem;
+    border-top: 2px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  /* DATA ROWS */
+  tbody tr:not(.row-category) {
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:not(.row-category):nth-child(even):not(.row-category) {
+    /* handled per-row */
+  }
+
+  td {
+    padding: 0.55rem 0.75rem;
+    vertical-align: top;
+    border-right: 1px solid var(--border);
+  }
+
+  td:first-child {
+    background: var(--bg-row);
+    font-weight: 500;
+    font-size: 0.76rem;
+    color: var(--text);
+    border-right: 2px solid var(--border);
+    width: 220px;
+    min-width: 220px;
+    padding-left: 1rem;
+  }
+
+  .row-alt td:first-child { background: var(--bg-alt); }
+
+  /* DATA CELLS */
+  .cell {
+    text-align: center;
+    font-size: 0.73rem;
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .row-alt .cell { background: var(--bg-alt); }
+  .row-std .cell { background: var(--bg-row); }
+
+  /* STATUS BADGES */
+  .badge {
+    display: inline-block;
+    padding: 0.18rem 0.5rem;
+    border-radius: 2px;
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .badge-yes   { background: #e3f0e8; color: #1a5c2e; border: 1px solid #a8d4b0; }
+  .badge-part  { background: #fef6e0; color: #7a5800; border: 1px solid #e8d080; }
+  .badge-no    { background: #fde8e8; color: #8c1a1a; border: 1px solid #e0a0a0; }
+  .badge-var   { background: #e8eef8; color: #1a3060; border: 1px solid #a0b4d8; }
+  .badge-abs   { background: #f0edf8; color: #3a1a60; border: 1px solid #b8a8d8; }
+
+  .note {
+    font-size: 0.62rem;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+    font-style: italic;
+    line-height: 1.35;
+    display: block;
+  }
+
+  .gcs-cell {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  footer {
+    max-width: 1600px;
+    margin: 2rem auto 0;
+    font-size: 0.68rem;
+    color: var(--text-light);
+    font-family: 'IBM Plex Mono', monospace;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  footer span { display: block; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="eyebrow">Neurologie clinique · Tableau nosologique</span>
+  <h1>Niveaux de conscience — Critères différentiants</h1>
+  <p class="subtitle">Critères comportementaux, cliniques et neurologiques, triés du plus associé à un niveau élevé de conscience (en haut) au plus fondamental (en bas). Lecture de gauche à droite : dégradation progressive.</p>
+  <div class="legend">
+    <span>Conscience intacte</span>
+    <div class="legend-bar"></div>
+    <span>Absence de conscience</span>
+  </div>
+</header>
+
+<div class="wrapper">
+<table>
+<thead>
+  <tr>
+    <th>Critère</th>
+    <th class="th-0">
+      <span class="th-label-top">Niveau 1</span>
+      <span class="th-label-main">Conscience pleine</span>
+      <span class="th-label-sub">État normal</span>
+    </th>
+    <th class="th-1">
+      <span class="th-label-top">Niveau 2</span>
+      <span class="th-label-main">Confusion / Delirium</span>
+      <span class="th-label-sub">Obnubilation</span>
+    </th>
+    <th class="th-2">
+      <span class="th-label-top">Niveau 3</span>
+      <span class="th-label-main">Somnolence</span>
+      <span class="th-label-sub">Léthargie</span>
+    </th>
+    <th class="th-3">
+      <span class="th-label-top">Niveau 4</span>
+      <span class="th-label-main">État de conscience minimale</span>
+      <span class="th-label-sub">ECM / MCS</span>
+    </th>
+    <th class="th-4">
+      <span class="th-label-top">Niveau 5</span>
+      <span class="th-label-main">État végétatif</span>
+      <span class="th-label-sub">UWS · Éveil non-répondant</span>
+    </th>
+    <th class="th-5">
+      <span class="th-label-top">Niveau 6</span>
+      <span class="th-label-main">Coma</span>
+      <span class="th-label-sub">Stades I à IV</span>
+    </th>
+    <th class="th-6">
+      <span class="th-label-top">Niveau 7</span>
+      <span class="th-label-main">Locked-in syndrome</span>
+      <span class="th-label-sub">Pseudo-coma</span>
+    </th>
+    <th class="th-7">
+      <span class="th-label-top">Niveau 8</span>
+      <span class="th-label-main">Mort cérébrale</span>
+      <span class="th-label-sub">État de mort encéphalique</span>
+    </th>
+  </tr>
+</thead>
+<tbody>
+
+  <!-- ═══ CATÉGORIE : CONSCIENCE SUPÉRIEURE ═══ -->
+  <tr class="row-category"><td colspan="9">Conscience supérieure & fonctions cognitives</td></tr>
+
+  <tr class="row-std">
+    <td>Conscience de soi</td>
+    <td class="cell"><span class="badge badge-yes">Intacte</span></td>
+    <td class="cell"><span class="badge badge-part">Altérée</span><span class="note">Désorientation, confusion identitaire partielle</span></td>
+    <td class="cell"><span class="badge badge-part">Réduite</span><span class="note">Préservée à l'éveil, s'efface avec l'endormissement</span></td>
+    <td class="cell"><span class="badge badge-part">Fluctuante</span><span class="note">Signes intermittents et inconstants</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-yes">Intacte</span><span class="note">Conscience préservée, motricité abolie</span></td>
+    <td class="cell"><span class="badge badge-no">Abolie</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Conscience de l'environnement</td>
+    <td class="cell"><span class="badge badge-yes">Intacte</span></td>
+    <td class="cell"><span class="badge badge-part">Altérée</span><span class="note">Désorientation temporo-spatiale</span></td>
+    <td class="cell"><span class="badge badge-part">Réduite</span><span class="note">Maintenue mais étroite</span></td>
+    <td class="cell"><span class="badge badge-part">Fluctuante</span><span class="note">Réponses adaptées épisodiques</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-yes">Intacte</span><span class="note">Perception complète sans expression motrice</span></td>
+    <td class="cell"><span class="badge badge-no">Abolie</span></td>
+  </tr>
+
+  <tr class="row-std">
+    <td>Attention et concentration</td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-no">Perturbée</span><span class="note">Distractibilité, persévérations</span></td>
+    <td class="cell"><span class="badge badge-part">Réduite</span><span class="note">Fatigabilité rapide</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-yes">Intacte</span></td>
+    <td class="cell"><span class="badge badge-no">Abolie</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Mémoire de travail</td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-no">Perturbée</span><span class="note">Amnésie antérograde fréquente</span></td>
+    <td class="cell"><span class="badge badge-part">Réduite</span></td>
+    <td class="cell"><span class="badge badge-no">Non évaluable</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-yes">Intacte</span></td>
+    <td class="cell"><span class="badge badge-no">Abolie</span></td>
+  </tr>
+
+  <tr class="row-std">
+    <td>Raisonnement & jugement</td>
+    <td class="cell"><span class="badge badge-yes">Normal</span></td>
+    <td class="cell"><span class="badge badge-no">Perturbé</span><span class="note">Pensée désorganisée, idées illogiques</span></td>
+    <td class="cell"><span class="badge badge-part">Ralenti</span></td>
+    <td class="cell"><span class="badge badge-no">Non évaluable</span></td>
+    <td class="cell"><span class="badge badge-no">Absent</span></td>
+    <td class="cell"><span class="badge badge-no">Absent</span></td>
+    <td class="cell"><span class="badge badge-yes">Intact</span></td>
+    <td class="cell"><span class="badge badge-no">Absent</span></td>
+  </tr>
+
+  <!-- ═══ CATÉGORIE : COMMUNICATION ═══ -->
+  <tr class="row-category"><td colspan="9">Communication & langage</td></tr>
+
+  <tr class="row-alt">
+    <td>Communication verbale</td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-part">Désorganisée</span><span class="note">Incohérences, néologismes, logorrhée</span></td>
+    <td class="cell"><span class="badge badge-part">Ralentie</span><span class="note">Réponses brèves, hypophonie</span></td>
+    <td class="cell"><span class="badge badge-var">Fluctuante</span><span class="note">Vocalises, mots isolés possibles</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-no">Abolie</span><span class="note">Paralysie des muscles phonatoires</span></td>
+    <td class="cell"><span class="badge badge-no">Abolie</span></td>
+  </tr>
+
+  <tr class="row-std">
+    <td>Communication non verbale</td>
+    <td class="cell"><span class="badge badge-yes">Intacte</span></td>
+    <td class="cell"><span class="badge badge-part">Altérée</span></td>
+    <td class="cell"><span class="badge badge-part">Réduite</span></td>
+    <td class="cell"><span class="badge badge-var">Intermittente</span><span class="note">Clignements, mouvements intentionnels</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span></td>
+    <td class="cell"><span class="badge badge-yes">Préservée</span><span class="note">Mouvements oculaires verticaux, clignements codés</span></td>
+    <td class="cell"><span class="badge badge-no">Abolie</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Exécution d'ordres simples</td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-part">Inconstante</span><span class="note">Possible si ordre simple et répété</span></td>
+    <td class="cell"><span class="badge badge-part">Possible</span><span class="note">Avec stimulation répétée</span></td>
+    <td class="cell"><span class="badge badge-var">Fluctuante</span><span class="note">Critère diagnostique ECM — reproductible épisodiquement</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span><span class="note">Via mouvements oculaires codifiés</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+  </tr>
+
+  <!-- ═══ CATÉGORIE : COMPORTEMENT ═══ -->
+  <tr class="row-category"><td colspan="9">Comportement & réponses motrices intentionnelles</td></tr>
+
+  <tr class="row-std">
+    <td>Reconnaissance des proches</td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-part">Fluctuante</span></td>
+    <td class="cell"><span class="badge badge-part">Possible</span></td>
+    <td class="cell"><span class="badge badge-var">Inconstante</span><span class="note">Critère ECM si reproductible</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Suivi visuel intentionnel</td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-part">Possible</span></td>
+    <td class="cell"><span class="badge badge-var">Intermittent</span><span class="note">Critère ECM si > 2 secondes reproductibles</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span><span class="note">Errant, non soutenu</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span><span class="note">Mouvements oculaires verticaux préservés</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+  </tr>
+
+  <tr class="row-std">
+    <td>Localisation douloureuse</td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-var">Possible</span><span class="note">Mouvement intentionnel vers le stimulus</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span><span class="note">Retrait réflexe uniquement</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span><span class="note">Réflexes archaïques ou décortication/décérébration selon stade</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span><span class="note">Tétraplégie</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Comportement émotionnel adapté</td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-part">Perturbé</span><span class="note">Agitation, anxiété, labilité</span></td>
+    <td class="cell"><span class="badge badge-part">Réduit</span></td>
+    <td class="cell"><span class="badge badge-var">Intermittent</span><span class="note">Sourires, pleurs en contexte — critère ECM</span></td>
+    <td class="cell"><span class="badge badge-no">Non adapté</span><span class="note">Grimaces stéréotypées possibles</span></td>
+    <td class="cell"><span class="badge badge-no">Absent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span><span class="note">Vécu émotionnel intact, souffrance possible</span></td>
+    <td class="cell"><span class="badge badge-no">Absent</span></td>
+  </tr>
+
+  <!-- ═══ CATÉGORIE : ÉVEIL ═══ -->
+  <tr class="row-category"><td colspan="9">Éveil & cycle veille / sommeil</td></tr>
+
+  <tr class="row-std">
+    <td>Ouverture des yeux spontanée</td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-part">Possible</span><span class="note">S'endort sans stimulation</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span><span class="note">Présente mais dissociée de la conscience</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span><span class="note">Absente quel que soit le stimulus (définition du coma)</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span><span class="note">Yeux fermés ; clignements verticaux possibles sur commande</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Cycle veille / sommeil</td>
+    <td class="cell"><span class="badge badge-yes">Normal</span></td>
+    <td class="cell"><span class="badge badge-part">Perturbé</span><span class="note">Inversion fréquente, fragmentation</span></td>
+    <td class="cell"><span class="badge badge-part">Altéré</span><span class="note">Hypersomnie, endormissement facile</span></td>
+    <td class="cell"><span class="badge badge-var">Variable</span></td>
+    <td class="cell"><span class="badge badge-part">Présent</span><span class="note">Alternance éveil/sommeil sans conscience associée</span></td>
+    <td class="cell"><span class="badge badge-no">Absent</span></td>
+    <td class="cell"><span class="badge badge-part">Présent</span><span class="note">Alternance normale mais motricité abolie</span></td>
+    <td class="cell"><span class="badge badge-no">Absent</span></td>
+  </tr>
+
+  <tr class="row-std">
+    <td>Réponse à la stimulation verbale</td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span></td>
+    <td class="cell"><span class="badge badge-yes">Oui</span><span class="note">Nécessite une voix forte</span></td>
+    <td class="cell"><span class="badge badge-var">Inconstante</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span><span class="note">Ouverture possible à stimulation nociceptive intense (stade I)</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+    <td class="cell"><span class="badge badge-no">Non</span></td>
+  </tr>
+
+  <!-- ═══ CATÉGORIE : RÉFLEXES ET TRONC ═══ -->
+  <tr class="row-category"><td colspan="9">Réflexes du tronc cérébral & fonctions végétatives</td></tr>
+
+  <tr class="row-alt">
+    <td>Réflexe photomoteur</td>
+    <td class="cell"><span class="badge badge-yes">Normal</span></td>
+    <td class="cell"><span class="badge badge-yes">Normal</span></td>
+    <td class="cell"><span class="badge badge-yes">Normal</span></td>
+    <td class="cell"><span class="badge badge-yes">Normal</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-var">Variable</span><span class="note">Altéré ou aboli selon stade (III–IV)</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-no">Aboli</span></td>
+  </tr>
+
+  <tr class="row-std">
+    <td>Réflexe cornéen</td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-var">Variable</span><span class="note">Aboli aux stades III–IV</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-no">Aboli</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Réflexe oculo-céphalique (yeux de poupée)</td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-var">Variable</span><span class="note">Absent aux stades avancés</span></td>
+    <td class="cell"><span class="badge badge-no">Aboli</span><span class="note">Lésion pontique bilatérale</span></td>
+    <td class="cell"><span class="badge badge-no">Aboli</span></td>
+  </tr>
+
+  <tr class="row-std">
+    <td>Réflexe de toux / nauséeux</td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-var">Variable</span><span class="note">Altéré puis aboli</span></td>
+    <td class="cell"><span class="badge badge-yes">Présent</span></td>
+    <td class="cell"><span class="badge badge-no">Aboli</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Respiration spontanée</td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-yes">Présente</span></td>
+    <td class="cell"><span class="badge badge-var">Variable</span><span class="note">Possible stades I–II ; absente stades III–IV</span></td>
+    <td class="cell"><span class="badge badge-no">Altérée / assistée</span><span class="note">Paralysie des muscles respiratoires</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span><span class="note">Test d'apnée négatif : critère diagnostique</span></td>
+  </tr>
+
+  <tr class="row-std">
+    <td>Régulation cardiovasculaire autonome</td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-yes">Normale</span></td>
+    <td class="cell"><span class="badge badge-yes">Présente</span></td>
+    <td class="cell"><span class="badge badge-var">Variable</span><span class="note">Instabilité hémodynamique stades avancés</span></td>
+    <td class="cell"><span class="badge badge-yes">Présente</span></td>
+    <td class="cell"><span class="badge badge-no">Absente</span><span class="note">Arrêt circulatoire imminent sans support</span></td>
+  </tr>
+
+  <!-- ═══ CATÉGORIE : NEUROLOGIQUE ═══ -->
+  <tr class="row-category"><td colspan="9">Neurologie — substrat lésionnel & EEG</td></tr>
+
+  <tr class="row-alt">
+    <td>Activité EEG de fond</td>
+    <td class="cell"><span class="badge badge-yes">Alpha normal</span></td>
+    <td class="cell"><span class="badge badge-part">Ralentissement diffus</span><span class="note">Ondes thêta/delta généralisées</span></td>
+    <td class="cell"><span class="badge badge-part">Thêta diffus</span></td>
+    <td class="cell"><span class="badge badge-var">Variable</span><span class="note">Rythmes lents, bouffées d'activité</span></td>
+    <td class="cell"><span class="badge badge-no">Delta diffus</span><span class="note">Réactivité EEG parfois présente</span></td>
+    <td class="cell"><span class="badge badge-no">Fortement amorti</span><span class="note">Burst-suppression puis tracé nul profond</span></td>
+    <td class="cell"><span class="badge badge-yes">Subnormal</span><span class="note">Activité corticale présente malgré la paralysie</span></td>
+    <td class="cell"><span class="badge badge-no">Nul (isoélectrique)</span><span class="note">Critère diagnostique</span></td>
+  </tr>
+
+  <tr class="row-std">
+    <td>Potentiels évoqués somesthésiques (N20)</td>
+    <td class="cell"><span class="badge badge-yes">Présents</span></td>
+    <td class="cell"><span class="badge badge-yes">Présents</span></td>
+    <td class="cell"><span class="badge badge-yes">Présents</span></td>
+    <td class="cell"><span class="badge badge-yes">Présents</span></td>
+    <td class="cell"><span class="badge badge-var">Variables</span><span class="note">Altération possible</span></td>
+    <td class="cell"><span class="badge badge-no">Altérés ou absents</span><span class="note">Valeur pronostique majeure</span></td>
+    <td class="cell"><span class="badge badge-yes">Présents</span></td>
+    <td class="cell"><span class="badge badge-no">Absents</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Substrat lésionnel principal</td>
+    <td class="cell"><span class="note" style="font-style:normal;font-size:0.71rem;">Néant</span></td>
+    <td class="cell"><span class="note" style="font-style:normal;font-size:0.71rem;">Métabolique, toxique, infections, SNC</span></td>
+    <td class="cell"><span class="note" style="font-style:normal;font-size:0.71rem;">Métabolique, médicamenteux, épuisement</span></td>
+    <td class="cell"><span class="note" style="font-style:normal;font-size:0.71rem;">Lésions corticales diffuses partielles</span></td>
+    <td class="cell"><span class="note" style="font-style:normal;font-size:0.71rem;">Lésion corticale diffuse, tronc intact (anoxie, TCG)</span></td>
+    <td class="cell"><span class="note" style="font-style:normal;font-size:0.71rem;">Variable selon stade : hémisphères → tronc haut → tronc bas</span></td>
+    <td class="cell"><span class="note" style="font-style:normal;font-size:0.71rem;">Lésion du pont bilatérale (AVC basilaire)</span></td>
+    <td class="cell"><span class="note" style="font-style:normal;font-size:0.71rem;">Destruction diffuse hémisphères et tronc</span></td>
+  </tr>
+
+  <!-- ═══ CATÉGORIE : ÉVALUATION CLINIQUE ═══ -->
+  <tr class="row-category"><td colspan="9">Évaluation clinique standardisée</td></tr>
+
+  <tr class="row-std">
+    <td>Score GCS <span style="font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:0.7rem;">(3–15)</span></td>
+    <td class="cell"><span class="gcs-cell">15</span></td>
+    <td class="cell"><span class="gcs-cell">13–14</span></td>
+    <td class="cell"><span class="gcs-cell">10–12</span></td>
+    <td class="cell"><span class="gcs-cell badge badge-var" style="padding:0.18rem 0.4rem;">Non applicable</span><span class="note">GCS inadapté à l'ECM</span></td>
+    <td class="cell"><span class="gcs-cell">≤ 8</span><span class="note">souvent 6–7 (M2, V1, E4)</span></td>
+    <td class="cell"><span class="gcs-cell">3–8</span></td>
+    <td class="cell"><span class="badge badge-var">Non applicable</span><span class="note">Sous-estime massivement le patient</span></td>
+    <td class="cell"><span class="gcs-cell">3</span><span class="note">Score minimal</span></td>
+  </tr>
+
+  <tr class="row-alt">
+    <td>Échelle CRS-R <span style="font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:0.7rem;">(0–23)</span></td>
+    <td class="cell"><span class="gcs-cell">23</span></td>
+    <td class="cell"><span class="gcs-cell">—</span></td>
+    <td class="cell"><span class="gcs-cell">—</span></td>
+    <td class="cell"><span class="gcs-cell">≥ 9</span><span class="note">Référence diagnostique ECM</span></td>
+    <td class="cell"><span class="gcs-cell">≤ 8</span></td>
+    <td class="cell"><span class="badge badge-var">Non conçue</span><span class="note">pour le coma aigu</span></td>
+    <td class="cell"><span class="badge badge-var">Non applicable</span></td>
+    <td class="cell"><span class="gcs-cell">0</span></td>
+  </tr>
+
+</tbody>
+</table>
+</div>
+
+<footer>
+  <span>Références : Giacino et al. 2002 (MCS) · The Multi-Society Task Force on PVS, NEJM 1994 · Laureys et al., UWS 2010 · Plum & Posner, Diagnosis of Stupor and Coma · CIM-11 / DSM-5-TR</span>
+  <span>ECM = État de Conscience Minimale · UWS = Unresponsive Wakefulness Syndrome · TCG = Traumatisme Crânien Grave · CRS-R = Coma Recovery Scale-Revised</span>
+</footer>
+
+</body>
+</html>
